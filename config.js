@@ -7,5 +7,5 @@ window.LF_CONFIG = {
   MODEL: 'clip',             // 비교 시험: CLIP 16/17, MobileNet 11/17 → CLIP
   CONFIDENCE_MIN: 0.6,       // 이보다 낮으면 "다시 찍어 주세요" + 직접 고르기 (F-01)
   OLD_DAYS: 14,              // 이 날짜보다 오래 남은 물건 표시 (F-06)
-  VERSION: 'v1.0'
+  VERSION: 'v1.1'
 };
