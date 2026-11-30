@@ -61,6 +61,8 @@ function drawToCanvas(src, w, h) {
 }
 
 $('snap').onclick = () => { const v = $('video'); analyze(drawToCanvas(v, v.videoWidth, v.videoHeight)); };
+// v1.1: 카메라 화면을 눌러도 찍기
+$('video').onclick = () => { if (!$('snap').disabled) $('snap').click(); };
 $('file').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const img = new Image();
@@ -99,6 +101,8 @@ function showPick(on) {
 }
 $('wrong').onclick = () => showPick(true);
 $('finder').oninput = () => { $('save').disabled = !(current && current.category && $('finder').value.trim()); };
+// v1.1: 이름 칸에서 Enter로 등록
+$('finder').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && !$('save').disabled) $('save').click(); };
 
 // ---------- F-02 등록 ----------
 $('save').onclick = async () => {
@@ -149,9 +153,15 @@ async function loadList() {
       ${d.getTime() < old ? `<span class="old">${C.OLD_DAYS}일 넘게 보관 중</span>` : ''}
       <div class="take"><input placeholder="내 이름" maxlength="20" data-i="${it.id}"><button class="btn main" data-i="${it.id}">가져갔음</button></div></div></div>`;
   }).join('');
+  // v1.1: 이름 칸에서 Enter로 '가져갔음'
+  $('grid').querySelectorAll('input[data-i]').forEach(inp => inp.onkeydown = e => {
+    if (e.key === 'Enter' && !e.isComposing) $('grid').querySelector(`button[data-i="${inp.dataset.i}"]`).click();
+  });
   $('grid').querySelectorAll('button[data-i]').forEach(b => b.onclick = async () => {
     const name = $('grid').querySelector(`input[data-i="${b.dataset.i}"]`).value.trim();
     if (!name) { alert('이름을 적어 주세요'); return; }
+    // v1.1: 가져가기 전에 한 번 더 확인 (피드백: 너무 쉽게 가져감)
+    if (!confirm(`${name} 님이 이 물건을 가져가나요?\n이름과 시각이 선생님 기록에 남아요.`)) return;
     b.disabled = true;
     const { error } = await db.rpc('pick_up', { p_item: +b.dataset.i, p_name: name });
     if (error) { alert('기록하지 못했어요: ' + error.message); b.disabled = false; return; }

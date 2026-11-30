@@ -23,18 +23,25 @@
 <main>
 <!-- F-01 · F-02 -->
 <section id="reg" class="panel">
+  <ol class="steps">
+    <li><span>1</span>물건 하나만 화면 가운데에 두고 <b>찍기</b></li>
+    <li><span>2</span>화면에 나온 <b>칸</b>에 물건 놓기</li>
+    <li><span>3</span>이름 적고 <b>Enter</b></li>
+  </ol>
   <div class="shot">
     <div class="cam">
       <video id="video" playsinline muted></video>
       <canvas id="canvas" hidden></canvas>
-      <div id="camHint" class="camhint">물건 하나만 화면 가운데에 비춰 주세요.<br>얼굴·이름표는 찍히지 않게 해 주세요.</div>
+      <div class="frame" aria-hidden="true"></div>
+      <div id="camHint" class="camhint">① <b>카메라 켜기</b>를 누르고 물건을 네모 안에 비춰 주세요.<br>얼굴·이름표는 찍히지 않게 해 주세요.</div>
     </div>
     <div class="row">
       <button id="camOn" class="btn">카메라 켜기</button>
-      <button id="snap" class="btn main" disabled>찍기</button>
+      <button id="snap" class="btn main big" disabled>찍기</button>
       <label class="btn ghost">사진 파일 올리기<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
     </div>
     <p id="modelSt" class="muted">분류 모델 준비 중…</p>
+    <p class="muted">카메라 화면을 눌러도 찍혀요.</p>
   </div>
 
   <div id="result" class="result" hidden>
@@ -46,7 +53,7 @@
     <button id="wrong" class="link">종류가 틀렸어요</button>
     <div class="form">
       <label for="finder">내 이름</label>
-      <input id="finder" maxlength="20" placeholder="이름 (목록에는 보이지 않아요)">
+      <input id="finder" maxlength="20" placeholder="이름 적고 Enter (목록에는 안 보여요)" enterkeyhint="done">
       <button id="save" class="btn main" disabled>등록하기</button>
     </div>
     <p id="regMsg" class="msg"></p>
@@ -56,6 +63,7 @@
 <!-- F-03 · F-04 · F-06 -->
 <section id="list" class="panel" hidden>
   <div id="filters" class="chips"></div>
+  <p class="muted">내 물건을 찾았으면 이름을 적고 Enter 또는 '가져갔음'을 눌러 주세요. 이름은 선생님 기록에 남아요.</p>
   <p id="listMsg" class="muted"></p>
   <div id="grid" class="grid"></div>
 </section>
