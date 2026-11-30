@@ -75,3 +75,10 @@ insert into storage.buckets (id, name, public) values ('item-photos', 'item-phot
   on conflict (id) do nothing;
 create policy "anyone uploads item photos" on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'item-photos');
+
+-- 8) 권한 보강 (배포 테스트 T5에서 permission denied 발견 → 추가)
+grant usage on schema public to anon, authenticated;
+grant insert on items to anon, authenticated;
+grant select on items, pickups to authenticated;
+grant select on items_public, shelves to anon, authenticated;
+grant execute on function pick_up(bigint, text) to anon, authenticated;
