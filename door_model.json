@@ -1,0 +1,8 @@
+{
+ "model": "M1 weekday/weekend mean",
+ "unit": "door openings per hour (07-22h)",
+ "weekday": 13.86,
+ "weekend": 2.53,
+ "trained_on": "microbit_6_시분.csv 2026-10-21~28",
+ "cv_mae": 7.12
+}

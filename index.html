@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분실물 제자리</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">제</span><div><h1>분실물 제자리</h1><p>찍으면 놓을 칸을 알려 주는 학교 분실물 보관실</p></div></div>
+  <div id="busy" class="busy" title="F-07 보관실 이용 예상 (문 열림 모델)"></div>
+</header>
+
+<div id="setup" class="setup" hidden>config.js에 Supabase 주소와 anon key를 넣어야 등록·목록이 동작해요.</div>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="reg">물건 맡기기</button>
+  <button class="tab" data-tab="list">보관 목록</button>
+  <button class="tab" data-tab="staff">기록 (선생님)</button>
+</nav>
+
+<main>
+<!-- F-01 · F-02 -->
+<section id="reg" class="panel">
+  <div class="shot">
+    <div class="cam">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" hidden></canvas>
+      <div id="camHint" class="camhint">물건 하나만 화면 가운데에 비춰 주세요.<br>얼굴·이름표는 찍히지 않게 해 주세요.</div>
+    </div>
+    <div class="row">
+      <button id="camOn" class="btn">카메라 켜기</button>
+      <button id="snap" class="btn main" disabled>찍기</button>
+      <label class="btn ghost">사진 파일 올리기<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <p id="modelSt" class="muted">분류 모델 준비 중…</p>
+  </div>
+
+  <div id="result" class="result" hidden>
+    <div id="resMain"></div>
+    <div id="pickWrap" class="pick" hidden>
+      <p class="muted">종류를 직접 골라 주세요</p>
+      <div id="pickBtns" class="chips"></div>
+    </div>
+    <button id="wrong" class="link">종류가 틀렸어요</button>
+    <div class="form">
+      <label for="finder">내 이름</label>
+      <input id="finder" maxlength="20" placeholder="이름 (목록에는 보이지 않아요)">
+      <button id="save" class="btn main" disabled>등록하기</button>
+    </div>
+    <p id="regMsg" class="msg"></p>
+  </div>
+</section>
+
+<!-- F-03 · F-04 · F-06 -->
+<section id="list" class="panel" hidden>
+  <div id="filters" class="chips"></div>
+  <p id="listMsg" class="muted"></p>
+  <div id="grid" class="grid"></div>
+</section>
+
+<!-- F-05 -->
+<section id="staff" class="panel" hidden>
+  <div id="login" class="form narrow">
+    <label for="email">선생님 계정</label>
+    <input id="email" type="email" placeholder="이메일">
+    <input id="pw" type="password" placeholder="비밀번호">
+    <button id="loginBtn" class="btn main">로그인</button>
+    <p id="loginMsg" class="msg"></p>
+  </div>
+  <div id="records" hidden>
+    <div class="row"><button id="csvItems" class="btn ghost">물건 기록 CSV</button><button id="csvPick" class="btn ghost">회수 기록 CSV</button><button id="logout" class="btn ghost">로그아웃</button></div>
+    <div id="stats" class="stats"></div>
+    <div class="tablewrap"><table id="tItems"></table></div>
+  </div>
+</section>
+</main>
+<footer class="foot">분실물 제자리 <span id="ver"></span> · 사진 분류는 이 기기 안에서 실행돼요</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
